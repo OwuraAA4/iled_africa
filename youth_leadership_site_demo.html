@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Youth Leadership Website Wireframes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f5f5f5;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e40af;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+
+        .intro {
+            text-align: center;
+            color: #555;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .design-selector {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .design-btn {
+            padding: 1rem 2rem;
+            background: white;
+            border: 2px solid #1e40af;
+            color: #1e40af;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .design-btn:hover {
+            background: #1e40af;
+            color: white;
+        }
+
+        .design-btn.active {
+            background: #1e40af;
+            color: white;
+        }
+
+        .design-container {
+            display: none;
+        }
+
+        .design-container.active {
+            display: block;
+        }
+
+        .design-header {
+            background: linear-gradient(135deg, #c41e3a 0%, #1e40af 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .design-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .design-header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .pages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .page-wireframe {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .page-title {
+            background: #1e40af;
+            color: white;
+            padding: 1rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .wireframe-content {
+            padding: 1.5rem;
+        }
+
+        .wireframe-section {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .section-label {
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background: white;
+            padding: 0 8px;
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .box {
+            background: #f0f0f0;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 4px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .box-row {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .box-row .box {
+            flex: 1;
+        }
+
+        .box.hero {
+            background: linear-gradient(135deg, #c41e3a22, #1e40af22);
+            padding: 2rem;
+            font-weight: bold;
+            color: #1e40af;
+        }
+
+        .box.header {
+            background: #c41e3a;
+            color: white;
+        }
+
+        .box.nav {
+            background: #1e40af;
+            color: white;
+        }
+
+        .box.card {
+            background: white;
+            border: 2px solid #ddd;
+            min-height: 80px;
+        }
+
+        .box.image {
+            background: #e5e7eb;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .box.footer {
+            background: #374151;
+            color: white;
+        }
+
+        .notes {
+            background: #fef3c7;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .notes h4 {
+            color: #92400e;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .notes ul {
+            margin-left: 1.5rem;
+            color: #78350f;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .pages-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            body {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Youth Leadership & Advocacy Website Wireframes</h1>
+        <p class="intro">Three complete design concepts for your organization's website</p>
+
+        <div class="design-selector">
+            <button class="design-btn active" onclick="showDesign(1)">Design 1: Bold & Modern</button>
+            <button class="design-btn" onclick="showDesign(2)">Design 2: Clean & Professional</button>
+            <button class="design-btn" onclick="showDesign(3)">Design 3: Dynamic & Engaging</button>
+        </div>
+
+        <!-- DESIGN 1: BOLD & MODERN -->
+        <div id="design1" class="design-container active">
+            <div class="design-header">
+                <h2>Design 1: Bold & Modern</h2>
+                <p>Full-screen hero sections, bold typography, and dynamic card layouts</p>
+            </div>
+
+            <div class="pages-grid">
+                <!-- HOME PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">Home Page</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation Menu</div>
+                        </div>
+                        
+                        <div class="wireframe-section">
+                            <span class="section-label">Hero Section</span>
+                            <div class="box hero">
+                                Full-Screen Hero<br>
+                                "Empowering Young Leaders"<br>
+                                CTA Button
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Mission Cards</span>
+                            <div class="box-row">
+                                <div class="box card">Leadership</div>
+                                <div class="box card">Advocacy</div>
+                                <div class="box card">Impact</div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Programs Preview</span>
+                            <div class="box-row">
+                                <div class="box card">Program 1</div>
+                                <div class="box card">Program 2</div>
+                                <div class="box card">Program 3</div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Statistics</span>
+                            <div class="box nav">5000+ Youth | 150+ Programs | 75+ Changes</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Links | Social | Contact</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABOUT PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">About Page</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Page Hero</span>
+                            <div class="box hero">About Us</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Our Story</span>
+                            <div class="box image">Image</div>
+                            <div class="box">History & Mission Text</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Values</span>
+                            <div class="box-row">
+                                <div class="box card">Value 1</div>
+                                <div class="box card">Value 2</div>
+                                <div class="box card">Value 3</div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Links | Social | Contact</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MEMBERS/LEADERS PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">Members/Leaders</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Title</span>
+                            <div class="box">Leadership Team</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Board</span>
+                            <div class="box-row">
+                                <div class="box card">Photo<br>Name<br>Title</div>
+                                <div class="box card">Photo<br>Name<br>Title</div>
+                                <div class="box card">Photo<br>Name<br>Title</div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Team Grid</span>
+                            <div class="box-row">
+                                <div class="box card">Member</div>
+                                <div class="box card">Member</div>
+                                <div class="box card">Member</div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">CTA</span>
+                            <div class="box header">Join Our Team</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Links | Social | Contact</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECTS PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">Projects Page</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Hero</span>
+                            <div class="box hero">Our Projects</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Filters</span>
+                            <div class="box">All | Active | Completed | Categories</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Project Cards</span>
+                            <div class="box card">
+                                <div class="box image">Image</div>
+                                Title | Description | Link
+                            </div>
+                            <div class="box card">
+                                <div class="box image">Image</div>
+                                Title | Description | Link
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Links | Social | Contact</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NEWS PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">News Section</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Featured</span>
+                            <div class="box image">Large Image</div>
+                            <div class="box">Headline | Date | Excerpt</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">News Grid</span>
+                            <div class="box-row">
+                                <div class="box card">
+                                    <div class="box image">Image</div>
+                                    Article Title
+                                </div>
+                                <div class="box card">
+                                    <div class="box image">Image</div>
+                                    Article Title
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Pagination</span>
+                            <div class="box">← 1 2 3 →</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Links | Social | Contact</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GALLERY PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">Gallery Page</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Title</span>
+                            <div class="box">Photo Gallery</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Filters</span>
+                            <div class="box">All | Events | Programs | Awards</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Photo Grid</span>
+                            <div class="box-row">
+                                <div class="box image">Photo</div>
+                                <div class="box image">Photo</div>
+                                <div class="box image">Photo</div>
+                            </div>
+                            <div class="box-row">
+                                <div class="box image">Photo</div>
+                                <div class="box image">Photo</div>
+                                <div class="box image">Photo</div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Load More</span>
+                            <div class="box">Load More Button</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Links | Social | Contact</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DONATE PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">Donate Page</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Hero</span>
+                            <div class="box hero">Support Our Mission</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Impact</span>
+                            <div class="box">How Your Donation Helps</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Amounts</span>
+                            <div class="box-row">
+                                <div class="box card">$25</div>
+                                <div class="box card">$50</div>
+                                <div class="box card">$100</div>
+                                <div class="box card">Custom</div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Form</span>
+                            <div class="box">Name | Email | Payment | Submit</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Links | Social | Contact</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTACT PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">Contact Us</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Title</span>
+                            <div class="box">Get In Touch</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Contact Info</span>
+                            <div class="box-row">
+                                <div class="box card">📧 Email</div>
+                                <div class="box card">📞 Phone</div>
+                                <div class="box card">📍 Address</div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Form</span>
+                            <div class="box">Name | Email | Subject | Message | Submit</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Map</span>
+                            <div class="box image">Google Maps</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Links | Social | Contact</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="notes">
+                <h4>Design 1 Features:</h4>
+                <ul>
+                    <li>Bold, full-width hero sections with large typography</li>
+                    <li>Card-based layouts throughout for modern look</li>
+                    <li>Strong use of red and blue color blocking</li>
+                    <li>Energetic feel perfect for youth organization</li>
+                    <li>Mobile-responsive grid system</li>
+                    <li>Minimal navigation for clean interface</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- DESIGN 2: CLEAN & PROFESSIONAL -->
+        <div id="design2" class="design-container">
+            <div class="design-header">
+                <h2>Design 2: Clean & Professional</h2>
+                <p>Sidebar navigation, structured layouts, and organized content presentation</p>
+            </div>
+
+            <div class="pages-grid">
+                <!-- HOME PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">Home Page</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Top Bar</span>
+                            <div class="box footer">Contact | Social Media</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Full Navigation Bar</div>
+                        </div>
+                        
+                        <div class="wireframe-section">
+                            <span class="section-label">Slider</span>
+                            <div class="box image" style="height: 120px;">
+                                Rotating Banner Slides
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Welcome</span>
+                            <div class="box">Welcome Message<br>Introduction<br>CTA</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Three Pillars</span>
+                            <div class="box-row">
+                                <div class="box card">Leadership</div>
+                                <div class="box card">Advocacy</div>
+                                <div class="box card">Community</div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Events</span>
+                            <div class="box">Upcoming Events List</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Testimonial</span>
+                            <div class="box card">"Quote" - Name</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Multi-column Footer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABOUT PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">About Page</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Breadcrumbs</span>
+                            <div class="box">Home > About Us</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Layout</span>
+                            <div class="box-row">
+                                <div class="box" style="flex: 0.3;">
+                                    Sidebar:<br>
+                                    - Story<br>
+                                    - Mission<br>
+                                    - Vision<br>
+                                    - Team
+                                </div>
+                                <div class="box" style="flex: 0.7;">
+                                    Main Content:<br>
+                                    History<br>
+                                    Timeline
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Mission/Vision</span>
+                            <div class="box-row">
+                                <div class="box card">Mission</div>
+                                <div class="box card">Vision</div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Values</span>
+                            <div class="box">Core Values List</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Multi-column Footer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MEMBERS/LEADERS PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">Members/Leaders</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Banner</span>
+                            <div class="box image">Team Banner</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Executive</span>
+                            <div class="box card">
+                                Large Photo<br>
+                                Executive Director<br>
+                                Bio | Contact
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Board</span>
+                            <div class="box-row">
+                                <div class="box card">President</div>
+                                <div class="box card">VP</div>
+                                <div class="box card">Secretary</div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Departments</span>
+                            <div class="box">
+                                By Department:<br>
+                                Programs | Communications | Advocacy
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Advisory</span>
+                            <div class="box">Advisors List</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Multi-column Footer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECTS PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">Projects Page</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Overview</span>
+                            <div class="box">Project Portfolio Intro</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Layout</span>
+                            <div class="box-row">
+                                <div class="box" style="flex: 0.25;">
+                                    Filters:<br>
+                                    Status<br>
+                                    Category<br>
+                                    Year
+                                </div>
+                                <div class="box" style="flex: 0.75;">
+                                    <div class="box card">
+                                        <div class="box image">Image</div>
+                                        Project Details
+                                    </div>
+                                    <div class="box card">
+                                        <div class="box image">Image</div>
+                                        Project Details
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Multi-column Footer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NEWS PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">News Section</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Layout</span>
+                            <div class="box-row">
+                                <div class="box" style="flex: 0.7;">
+                                    <div class="box image">Featured Image</div>
+                                    <div class="box">Featured Article</div>
+                                    <div class="box card">Article 2</div>
+                                    <div class="box card">Article 3</div>
+                                </div>
+                                <div class="box" style="flex: 0.3;">
+                                    Sidebar:<br>
+                                    - Search<br>
+                                    - Categories<br>
+                                    - Archives<br>
+                                    - Recent Posts
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Pagination</span>
+                            <div class="box">← Previous | Next →</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Multi-column Footer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GALLERY PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">Gallery Page</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Title</span>
+                            <div class="box">Photo Gallery</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Albums</span>
+                            <div class="box-row">
+                                <div class="box card">
+                                    <div class="box image">Cover</div>
+                                    Album Name
+                                </div>
+                                <div class="box card">
+                                    <div class="box image">Cover</div>
+                                    Album Name
+                                </div>
+                                <div class="box card">
+                                    <div class="box image">Cover</div>
+                                    Album Name
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Recent Photos</span>
+                            <div class="box-row">
+                                <div class="box image">Photo</div>
+                                <div class="box image">Photo</div>
+                                <div class="box image">Photo</div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Multi-column Footer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DONATE PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">Donate Page</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Banner</span>
+                            <div class="box image">Support Banner</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Layout</span>
+                            <div class="box-row">
+                                <div class="box" style="flex: 0.6;">
+                                    <div class="box">Donation Form</div>
+                                    <div class="box-row">
+                                        <div class="box card">$25</div>
+                                        <div class="box card">$50</div>
+                                        <div class="box card">$100</div>
+                                    </div>
+                                    <div class="box">Payment Details</div>
+                                </div>
+                                <div class="box" style="flex: 0.4;">
+                                    Impact Info:<br>
+                                    - How funds are used<br>
+                                    - Success stories<br>
+                                    - Tax deduction info
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Other Ways</span>
+                            <div class="box-row">
+                                <div class="box card">Corporate</div>
+                                <div class="box card">Monthly</div>
+                                <div class="box card">Legacy</div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Multi-column Footer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTACT PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">Contact Us</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Title</span>
+                            <div class="box">Contact Us</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Layout</span>
+                            <div class="box-row">
+                                <div class="box" style="flex: 0.6;">
+                                    Contact Form:<br>
+                                    Name | Email<br>
+                                    Subject<br>
+                                    Message<br>
+                                    Submit
+                                </div>
+                                <div class="box" style="flex: 0.4;">
+                                    <div class="box card">📧 Email</div>
+                                    <div class="box card">📞 Phone</div>
+                                    <div class="box card">📍 Address</div>
+                                    <div class="box card">⏰ Hours</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Map</span>
+                            <div class="box image">Full-width Map</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Multi-column Footer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="notes">
+                <h4>Design 2 Features:</h4>
+                <ul>
+                    <li>Professional sidebar navigation for easy browsing</li>
+                    <li>Multi-column layouts for organized content</li>
+                    <li>Structured information hierarchy</li>
+                    <li>Traditional but modern design approach</li>
+                    <li>Best for organizations wanting formal appearance</li>
+                    <li>Extensive footer with multiple link sections</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- DESIGN 3: DYNAMIC & ENGAGING -->
+        <div id="design3" class="design-container">
+            <div class="design-header">
+                <h2>Design 3: Dynamic & Engaging</h2>
+                <p>Interactive elements, video backgrounds, and immersive storytelling</p>
+            </div>
+
+            <div class="pages-grid">
+                <!-- HOME PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">Home Page</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Sticky Header</span>
+                            <div class="box header">Transparent → Solid on Scroll</div>
+                        </div>
+                        
+                        <div class="wireframe-section">
+                            <span class="section-label">Video Hero</span>
+                            <div class="box hero">
+                                Background Video<br>
+                                Animated Text Overlay<br>
+                                Scroll Indicator
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Parallax Section</span>
+                            <div class="box">Mission Statement with Parallax Effect</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Interactive Cards</span>
+                            <div class="box-row">
+                                <div class="box card">Hover<br>Reveals<br>Details</div>
+                                <div class="box card">Hover<br>Reveals<br>Details</div>
+                                <div class="box card">Hover<br>Reveals<br>Details</div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Animated Stats</span>
+                            <div class="box nav">Counting Numbers on Scroll</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Video Testimonials</span>
+                            <div class="box image">Embedded Video Player</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Animated Footer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABOUT PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">About Page</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Fullscreen Intro</span>
+                            <div class="box hero">Our Story Begins...</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Timeline</span>
+                            <div class="box">
+                                Interactive Vertical Timeline<br>
+                                Scroll-triggered Animations<br>
+                                2018 → 2019 → 2020 → 2024
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Mission/Vision</span>
+                            <div class="box-row">
+                                <div class="box image">Icon Animation</div>
+                                <div class="box">Mission Text</div>
+                            </div>
+                            <div class="box-row">
+                                <div class="box">Vision Text</div>
+                                <div class="box image">Icon Animation</div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Values Carousel</span>
+                            <div class="box card">Sliding Values Cards</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Animated Footer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MEMBERS/LEADERS PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">Members/Leaders</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Hero</span>
+                            <div class="box hero">Meet the Team</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Leader Cards</span>
+                            <div class="box card">
+                                <div class="box image">Circular Photo</div>
+                                Name | Title<br>
+                                Click to Expand Bio Modal
+                            </div>
+                            <div class="box-row">
+                                <div class="box card">Photo<br>Name</div>
+                                <div class="box card">Photo<br>Name</div>
+                                <div class="box card">Photo<br>Name</div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Org Chart</span>
+                            <div class="box">Interactive Organizational Chart</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Join CTA</span>
+                            <div class="box header">Animated Join Button</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Animated Footer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECTS PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">Projects Page</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Hero</span>
+                            <div class="box hero">Projects in Action</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Filter Buttons</span>
+                            <div class="box">Animated Filter Tabs</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Masonry Grid</span>
+                            <div class="box-row">
+                                <div class="box card" style="height: 120px;">
+                                    <div class="box image">Image</div>
+                                    Project
+                                </div>
+                                <div class="box card" style="height: 80px;">
+                                    <div class="box image">Image</div>
+                                    Project
+                                </div>
+                            </div>
+                            <div class="box card">
+                                <div class="box image">Wide Image</div>
+                                Featured Project with More Details
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Infinite Scroll</span>
+                            <div class="box">Auto-load more on scroll</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Animated Footer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NEWS PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">News Section</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Hero Article</span>
+                            <div class="box image">Full-Width Featured Image</div>
+                            <div class="box">
+                                Headline | Date | Author<br>
+                                Lead Paragraph | Read More
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Trending</span>
+                            <div class="box-row">
+                                <div class="box card">
+                                    <div class="box image">Thumbnail</div>
+                                    Trending Story
+                                </div>
+                                <div class="box card">
+                                    <div class="box image">Thumbnail</div>
+                                    Trending Story
+                                </div>
+                                <div class="box card">
+                                    <div class="box image">Thumbnail</div>
+                                    Trending Story
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">News Feed</span>
+                            <div class="box card">Article Card with Hover Effect</div>
+                            <div class="box card">Article Card with Hover Effect</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Load More</span>
+                            <div class="box">Load More Articles Button</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Animated Footer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GALLERY PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">Gallery Page</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Title</span>
+                            <div class="box">Photo Gallery</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Filter Bar</span>
+                            <div class="box">Animated Filter Buttons</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Lightbox Grid</span>
+                            <div class="box-row">
+                                <div class="box image">Click<br>to<br>Expand</div>
+                                <div class="box image">Click<br>to<br>Expand</div>
+                                <div class="box image">Click<br>to<br>Expand</div>
+                            </div>
+                            <div class="box-row">
+                                <div class="box image">Click<br>to<br>Expand</div>
+                                <div class="box image">Click<br>to<br>Expand</div>
+                                <div class="box image">Click<br>to<br>Expand</div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Lazy Load</span>
+                            <div class="box">Images Load on Scroll</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Animated Footer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DONATE PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">Donate Page</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Video Hero</span>
+                            <div class="box hero">Impact Video Background</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Impact Visualization</span>
+                            <div class="box">
+                                Interactive Chart:<br>
+                                "See how your $50 helps"<br>
+                                Animated Graphics
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Donation Slider</span>
+                            <div class="box card">
+                                Interactive Amount Slider<br>
+                                $10 ←→ $500<br>
+                                Real-time Impact Update
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Quick Form</span>
+                            <div class="box">Streamlined Payment Form</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Social Proof</span>
+                            <div class="box">Recent Donations Ticker</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Animated Footer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTACT PAGE -->
+                <div class="page-wireframe">
+                    <div class="page-title">Contact Us</div>
+                    <div class="wireframe-content">
+                        <div class="wireframe-section">
+                            <span class="section-label">Header</span>
+                            <div class="box header">Logo | Navigation</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Split Screen</span>
+                            <div class="box-row">
+                                <div class="box" style="flex: 0.5;">
+                                    Animated Contact Form:<br>
+                                    Name | Email<br>
+                                    Message<br>
+                                    Submit
+                                </div>
+                                <div class="box" style="flex: 0.5;">
+                                    <div class="box image">Live Map</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Contact Cards</span>
+                            <div class="box-row">
+                                <div class="box card">📧<br>Email</div>
+                                <div class="box card">📞<br>Phone</div>
+                                <div class="box card">📍<br>Address</div>
+                                <div class="box card">💬<br>Chat</div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Social Feed</span>
+                            <div class="box">Live Social Media Feed</div>
+                        </div>
+
+                        <div class="wireframe-section">
+                            <span class="section-label">Footer</span>
+                            <div class="box footer">Animated Footer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="notes">
+                <h4>Design 3 Features:</h4>
+                <ul>
+                    <li>Video backgrounds and immersive hero sections</li>
+                    <li>Scroll-triggered animations and parallax effects</li>
+                    <li>Interactive elements (sliders, modals, lightboxes)</li>
+                    <li>Modern masonry and asymmetric layouts</li>
+                    <li>Engaging storytelling through animation</li>
+                    <li>Best for tech-savvy audience wanting cutting-edge design</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showDesign(designNumber) {
+            // Hide all designs
+            document.querySelectorAll('.design-container').forEach(container => {
+                container.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.design-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected design
+            document.getElementById('design' + designNumber).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
